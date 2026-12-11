@@ -1,0 +1,25 @@
+{
+  "provider": {
+    "cloudflare": {}
+  },
+  "resource": {
+    "cloudflare_dns_record": {
+      "sub-ns": {
+        "content": "ns1.example.net",
+        "name": "sub.example.com",
+        "proxied": false,
+        "ttl": 1,
+        "type": "NS",
+        "zone_id": "00000000000000000000000000000001"
+      }
+    }
+  },
+  "terraform": {
+    "required_providers": {
+      "cloudflare": {
+        "source": "cloudflare/cloudflare",
+        "version": "5.27.0"
+      }
+    }
+  }
+}

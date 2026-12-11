@@ -1,0 +1,39 @@
+{
+  "import": [
+    {
+      "id": "00000000000000000000000000000001",
+      "to": "cloudflare_zone.example_com"
+    }
+  ],
+  "provider": {
+    "cloudflare": {}
+  },
+  "resource": {
+    "cloudflare_zone": {
+      "example_com": {
+        "account": {
+          "id": "00000000000000000000000000000009"
+        },
+        "lifecycle": {
+          "prevent_destroy": true
+        },
+        "name": "example.com"
+      }
+    },
+    "cloudflare_zone_setting": {
+      "https": {
+        "setting_id": "always_use_https",
+        "value": "on",
+        "zone_id": "00000000000000000000000000000001"
+      }
+    }
+  },
+  "terraform": {
+    "required_providers": {
+      "cloudflare": {
+        "source": "cloudflare/cloudflare",
+        "version": "5.27.0"
+      }
+    }
+  }
+}
