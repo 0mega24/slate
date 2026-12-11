@@ -38,7 +38,8 @@ OpenTofu ignores an import of an object that is in the state already.
 
 Slate refuses only what the API refuses. Each error names the record.
 
-- a name in another declared zone; a zone that is not in `slate.zones`
+- a full name in another declared zone and not in its own (NS delegation to a child zone is
+  allowed); a zone that is not in `slate.zones`
 - two records with the same name, type and content
 - a CNAME next to any other record at the same name (also another CNAME)
 - `proxied` on a type other than A, AAAA, CNAME; `proxied` with a TTL other than 1

@@ -1,0 +1,56 @@
+{
+  "import": [
+    {
+      "id": "00000000000000000000000000000001/00000000000000000000000000000003",
+      "to": "cloudflare_dns_record.sip"
+    },
+    {
+      "id": "00000000000000000000000000000001/00000000000000000000000000000002",
+      "to": "cloudflare_dns_record.www"
+    }
+  ],
+  "provider": {
+    "cloudflare": {}
+  },
+  "resource": {
+    "cloudflare_dns_record": {
+      "new": {
+        "content": "192.0.2.11",
+        "name": "new.example.com",
+        "proxied": false,
+        "ttl": 1,
+        "type": "A",
+        "zone_id": "00000000000000000000000000000001"
+      },
+      "sip": {
+        "data": {
+          "port": 5061,
+          "priority": 1,
+          "target": "sip.example.com",
+          "weight": 2
+        },
+        "name": "_sip._tls.example.com",
+        "proxied": false,
+        "ttl": 1,
+        "type": "SRV",
+        "zone_id": "00000000000000000000000000000001"
+      },
+      "www": {
+        "content": "192.0.2.10",
+        "name": "www.example.com",
+        "proxied": false,
+        "ttl": 1,
+        "type": "A",
+        "zone_id": "00000000000000000000000000000001"
+      }
+    }
+  },
+  "terraform": {
+    "required_providers": {
+      "cloudflare": {
+        "source": "cloudflare/cloudflare",
+        "version": "5.27.0"
+      }
+    }
+  }
+}
